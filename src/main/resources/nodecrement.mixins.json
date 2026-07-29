@@ -6,6 +6,7 @@
     "AbstractBlockMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
+    "OnAStickItemMixin",
     "PlayerEntityMixin"
   ],
   "client": [

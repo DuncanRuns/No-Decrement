@@ -92,6 +92,6 @@ public abstract class ItemStackMixin {
     @Inject(method = "decrement", at = @At("HEAD"), cancellable = true)
     private void noDecrement(int amount, CallbackInfo ci) {
         if (getItem() instanceof BucketItem) return;
-        if (isNotDecrementing()) ci.cancel();
+        if (!isDefinitelyDecrementing() && isNotDecrementing()) ci.cancel();
     }
 }

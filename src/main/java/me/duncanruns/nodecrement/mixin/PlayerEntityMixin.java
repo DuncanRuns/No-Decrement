@@ -2,6 +2,7 @@ package me.duncanruns.nodecrement.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
@@ -18,6 +19,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static me.duncanruns.nodecrement.Helper.enterNoDecrementArea;
@@ -32,6 +34,9 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @Shadow
     @Nullable
     public abstract ItemEntity dropItem(ItemStack stack, boolean throwRandomly, boolean retainOwnership);
+
+    @Shadow
+    public int experienceLevel;
 
     protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, World world) {
         super(entityType, world);
@@ -55,5 +60,10 @@ public abstract class PlayerEntityMixin extends LivingEntity {
         } finally {
             exitNoDecrementArea();
         }
+    }
+
+    @Inject(method = "applyEnchantmentCosts", at = @At("HEAD"))
+    private void nope(CallbackInfo ci, @Local(argsOnly = true) int experienceLevels) {
+        this.experienceLevel += experienceLevels;
     }
 }
